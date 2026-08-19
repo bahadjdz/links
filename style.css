@@ -1,0 +1,344 @@
+/* ============================================================
+   موقع الروابط الشخصية — تصميم فاخر ثلاثي الأبعاد
+   ============================================================ */
+
+:root {
+  --bg-0: #05060a;
+  --bg-1: #0a0d15;
+  --gold: #d4b26a;
+  --gold-2: #f0d9a8;
+  --gold-3: #a8843f;
+  --text: #f2efe7;
+  --text-2: rgba(242, 239, 231, 0.62);
+  --card: rgba(255, 255, 255, 0.045);
+  --card-border: rgba(212, 178, 106, 0.18);
+  --card-border-hover: rgba(212, 178, 106, 0.55);
+  --font-ar: "IBM Plex Sans Arabic", sans-serif;
+  --font-en: "Manrope", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-ar);
+  background: radial-gradient(1200px 800px at 50% -10%, var(--bg-1) 0%, var(--bg-0) 60%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== الخلفية ثلاثية الأبعاد ===== */
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== طبقة الحبيبات (نعومة سينمائية) ===== */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== هالة الشفق الذهبية ===== */
+.aurora {
+  position: fixed;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 600px;
+  background:
+    radial-gradient(closest-side, rgba(212, 178, 106, 0.16), transparent 70%),
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.04), transparent 80%);
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+  animation: auroraFloat 14s ease-in-out infinite;
+}
+
+@keyframes auroraFloat {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateX(-46%) translateY(-20px) scale(1.08); opacity: 1; }
+}
+
+/* ===== كرة تتوهج خلف الماوس ===== */
+.cursor-glow {
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(212, 178, 106, 0.09), transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* ===== المحتوى ===== */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== البطاقة الشخصية ===== */
+.profile {
+  text-align: center;
+  margin-bottom: 44px;
+  width: 100%;
+}
+
+.avatar-ring {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 26px;
+  border-radius: 50%;
+  padding: 4px;
+  position: relative;
+  background:
+    conic-gradient(from 0deg, var(--gold-3), var(--gold-2), var(--gold-3), transparent 40%, var(--gold), var(--gold-3));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: ringSpin 6s linear infinite;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+.avatar {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 58px;
+  font-weight: 700;
+  color: var(--gold-2);
+  background: linear-gradient(160deg, var(--bg-1), #131926);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 40px rgba(212, 178, 106, 0.12);
+  overflow: hidden;
+  -webkit-animation: none;
+  animation: none;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(120deg, var(--text) 20%, var(--gold-2) 50%, var(--text) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--gold);
+  font-family: var(--font-en);
+  letter-spacing: 0.5px;
+  direction: ltr;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  justify-content: center;
+  margin: 22px 0;
+  color: var(--gold-2);
+}
+
+.divider span {
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(to var(--dir, left), transparent, var(--card-border-hover));
+}
+
+.divider i {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.desc {
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 520px;
+  margin: 0 auto 18px;
+  font-weight: 400;
+}
+
+.meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-2);
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== الروابط ===== */
+.links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.2s ease;
+  will-change: transform;
+}
+
+/* لمعان ذهبي يمسح البطاقة عند المرور */
+.link-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(240, 217, 168, 0.14) 50%, transparent 70%);
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.link-item:hover::before {
+  transform: translateX(-120%);
+}
+
+.link-item:hover {
+  border-color: var(--card-border-hover);
+  background: rgba(212, 178, 106, 0.06);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(212, 178, 106, 0.1);
+  transform: translateY(-2px);
+}
+
+.link-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.link-item:hover .link-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.link-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: var(--gold-2);
+  transition: fill 0.3s;
+}
+
+.link-label {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.link-arrow {
+  font-size: 16px;
+  opacity: 0.35;
+  transition: all 0.3s ease;
+  transform: translateX(0);
+}
+
+[dir="rtl"] .link-item:hover .link-arrow {
+  transform: translateX(-6px);
+  opacity: 1;
+  color: var(--gold-2);
+}
+
+/* ===== التذييل ===== */
+.foot {
+  margin-top: 56px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-2);
+  opacity: 0.8;
+}
+
+.foot p {
+  font-family: var(--font-en);
+  direction: ltr;
+  letter-spacing: 0.4px;
+}
+
+/* ===== حالة التحميل ===== */
+body.loading .wrap {
+  opacity: 0;
+}
+
+/* ===== استجابة الشاشات الصغيرة ===== */
+@media (max-width: 520px) {
+  .wrap { padding: 48px 18px 32px; }
+  .avatar-ring { width: 112px; height: 112px; }
+  .avatar { font-size: 48px; }
+  .link-item { padding: 15px 16px; }
+  .link-icon { width: 42px; height: 42px; }
+}
+
+/* ===== احترام تقليل الحركة ===== */
+@media (prefers-reduced-motion: reduce) {
+  .avatar-ring { animation: none; }
+  .aurora { animation: none; }
+  .cursor-glow { display: none; }
+}
