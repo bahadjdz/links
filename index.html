@@ -7,48 +7,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- الخلفية ثلاثية الأبعاد -->
+  <!-- خلفية ثلاثية الأبعاد ناعمة -->
   <canvas id="bg"></canvas>
 
-  <!-- توهج مرشّح -->
-  <div class="grain"></div>
-  <div class="aurora" aria-hidden="true"></div>
+  <!-- تدرجات الأورورا المتحركة -->
+  <div class="aurora aurora-1" aria-hidden="true"></div>
+  <div class="aurora aurora-2" aria-hidden="true"></div>
+  <div class="aurora aurora-3" aria-hidden="true"></div>
 
-  <!-- كرة لامعة تتبع الماوس -->
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <!-- حبيبات ناعمة -->
+  <div class="grain" aria-hidden="true"></div>
 
   <main class="wrap">
     <!-- ===== البطاقة الشخصية ===== -->
-    <header class="profile" data-anim="fade-down">
-      <div class="avatar-ring" data-anim="scale-in">
+    <header class="profile" id="profile">
+      <div class="avatar-wrap">
+        <div class="avatar-glow" aria-hidden="true"></div>
         <div class="avatar" id="avatar">ب</div>
       </div>
-
       <h1 class="name" id="profileName"></h1>
       <p class="title" id="profileTitle"></p>
-
-      <div class="divider"><span></span><i>◆</i><span></span></div>
-
       <p class="desc" id="profileDesc"></p>
-
       <div class="meta-line" id="profileMeta"></div>
     </header>
 
-    <!-- ===== الروابط ===== -->
-    <section class="links" id="links"></section>
+    <!-- ===== شبكة الروابط (Bento) ===== -->
+    <section class="bento" id="links"></section>
 
     <footer class="foot">
-      <p>صُنع بحب بتقنية ثلاثية الأبعاد ✦ <span id="year"></span></p>
+      <p>صُمم بشغف في الجزائر <span class="num" id="year"></span></p>
     </footer>
   </main>
 
-  <!-- المكتبات -->
   <script type="importmap">
     {
       "imports": {
